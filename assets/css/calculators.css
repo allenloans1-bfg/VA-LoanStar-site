@@ -1,0 +1,303 @@
+/* VA Loan Star — calculator styles */
+
+.calc-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .calc-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calc-inputs {
+  background: #fff;
+  border: 1px solid #e6e9ee;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.calc-field {
+  margin-bottom: 14px;
+}
+
+.calc-field label {
+  display: block;
+  font-weight: 600;
+  color: #33404f;
+  margin-bottom: 4px;
+  font-size: .95rem;
+}
+
+.calc-unit {
+  color: #8a94a6;
+  font-weight: 500;
+}
+
+.calc-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cdd5df;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  color: #163f5c;
+  background: #fbfcfe;
+}
+
+.calc-field input:focus {
+  outline: none;
+  border-color: #4db8e8;
+  box-shadow: 0 0 0 3px rgba(77,184,232,.18);
+}
+
+.calc-select {
+  width: 100%;
+  padding: 10px 34px 10px 12px;
+  border: 1px solid #cdd5df;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  color: #163f5c;
+  background-color: #fbfcfe;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath fill='%238a94a6' d='M2 3l4 4 4-4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+}
+
+.calc-select:focus {
+  outline: none;
+  border-color: #4db8e8;
+  box-shadow: 0 0 0 3px rgba(77,184,232,.18);
+}
+
+.calc-hint {
+  display: block;
+  color: #8a94a6;
+  font-size: .8rem;
+  margin-top: 3px;
+}
+
+.calc-output {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* chart card (sits above the results card) */
+
+.calc-chartcard {
+  background: #fff;
+  border: 1px solid #e6e9ee;
+  border-radius: 12px;
+  padding: 20px 22px 24px;
+}
+
+.calc-chart-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #33404f;
+  margin: 0 0 18px;
+}
+
+/* doughnut: big centered ring + a grid of color swatches with labels (no numbers) */
+
+.calc-donut-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto 24px;
+}
+
+.calc-donut {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.calc-donut-seg {
+  transition: stroke-dasharray .35s ease, stroke-dashoffset .35s ease;
+}
+
+.calc-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.calc-donut-center strong {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #163f5c;
+  line-height: 1;
+}
+
+.calc-donut-center span {
+  font-size: .8rem;
+  color: #8a94a6;
+  margin-top: 5px;
+}
+
+/* comparison bars: two separate totals (current vs new, with vs without) */
+
+.calc-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.calc-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 7px;
+}
+
+.calc-bar-label {
+  font-size: .95rem;
+  font-weight: 600;
+  color: #33404f;
+}
+
+.calc-bar-value {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #163f5c;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-bar-track {
+  height: 16px;
+  border-radius: 8px;
+  background: #eef1f5;
+  overflow: hidden;
+}
+
+.calc-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  transition: width .35s ease;
+}
+
+.calc-bar-caption {
+  margin: 20px 0 0;
+  font-size: .92rem;
+  font-weight: 700;
+  color: #163f5c;
+  text-align: center;
+}
+
+.calc-bar-caption:empty {
+  display: none;
+}
+
+.calc-chart-empty {
+  color: #8a94a6;
+  font-size: .95rem;
+  margin: 0;
+  padding: 22px 0;
+  text-align: center;
+}
+
+.calc-results {
+  background: #fff;
+  color: #33404f;
+  border: 1px solid #e6e9ee;
+  border-radius: 12px;
+  padding: 24px 26px 22px;
+  box-shadow: 0 8px 24px rgba(22,63,92,.05);
+}
+
+.calc-headline {
+  border-bottom: 1px solid #e6e9ee;
+  padding-bottom: 16px;
+  margin-bottom: 6px;
+}
+
+.calc-headline span {
+  display: block;
+  color: #8a94a6;
+  font-size: .95rem;
+  margin-bottom: 4px;
+}
+
+.calc-headline strong {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #163f5c;
+  line-height: 1.05;
+}
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.calc-row:last-of-type {
+  border-bottom: 0;
+}
+
+.calc-row span:first-child {
+  color: #33404f;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.calc-row span:last-child {
+  font-weight: 700;
+  color: #163f5c;
+}
+
+.calc-sq {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+
+.calc-note {
+  color: #8a94a6;
+  font-size: .82rem;
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+
+.calc-lead {
+  margin-top: 30px;
+  background: #f4f9fc;
+  border: 1px solid #dbe8f1;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.calc-lead-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .calc-lead-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calc-lead .form-error {
+  grid-column: 1 / -1;
+}

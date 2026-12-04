@@ -1,0 +1,23 @@
+/* Loaded ONLY inside the blog dashboard's preview pane (Sveltia/Decap), so John
+ * sees the real VA Loan Star article styling while writing. Mirrors .blog-body. */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  color: #33404f; font-size: 16px; line-height: 1.75; padding: 8px 14px;
+}
+h1, h2, h3, h4 { color: #163f5c; font-weight: 800; }
+h1 { font-size: 2rem; margin: .3rem 0 1rem; }
+h2 { font-size: 1.5rem; margin: 1.9rem 0 .6rem; }
+h3 { font-size: 1.2rem; font-weight: 700; margin: 1.4rem 0 .5rem; }
+p  { margin: 0 0 1.05rem; font-size: 1.06rem; }
+ul, ol { margin: 0 0 1.15rem 1.2rem; }
+li { margin: .3rem 0; }
+blockquote {
+  border-left: 4px solid #4db8e8; background: #f6fafd; margin: 1.4rem 0;
+  padding: .8rem 1.2rem; border-radius: 0 8px 8px 0; color: #33404f;
+}
+a { color: #2c6f9b; text-decoration: underline; }
+img { max-width: 100%; height: auto; border-radius: 8px; margin: .6rem 0; }
+code { background: #eef2f6; padding: .1rem .35rem; border-radius: 5px; font-size: .92em; }
+hr { border: 0; border-top: 1px solid #e6e9ee; margin: 1.6rem 0; }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 84" role="img" aria-label="VA Loan Star Home Loans by John Allen">
+  <rect x="2" y="8" width="68" height="68" rx="14" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M36 20l4.9 9.9 11 1.6-7.95 7.75 1.88 10.95L36 44.9l-9.83 5.25 1.88-10.95L20.1 31.5l11-1.6z" fill="#ffffff"/>
+  <text x="36" y="66" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#163f5c" text-anchor="middle" letter-spacing="1">VA</text>
+  <text x="82" y="42" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800" fill="#ffffff" letter-spacing="0.5">VA LOAN <tspan fill="#ff5a6e">STAR</tspan></text>
+  <text x="83" y="63" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#cfe0ec" letter-spacing="0.4">Home Loans by John Allen</text>
+</svg>

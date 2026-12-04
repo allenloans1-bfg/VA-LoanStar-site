@@ -1,0 +1,43 @@
+# VA Loan Star — Decap CMS configuration
+# Full setup steps: SETUP-BLOG-CMS.md  (works with Sveltia CMS or Decap CMS)
+
+backend:
+  name: github
+  repo: allenloans1-bfg/VA-LoanStar-site
+  branch: main                            # <-- your default branch (main or master)
+
+# Lets you preview the editor on your own computer before it's live.
+# (On the real website it uses GitHub; this line is only used on localhost.)
+local_backend: true
+
+# Where uploaded photos are stored (committed into the repo) and how they're linked.
+media_folder: "assets/img/blog"
+public_folder: "/assets/img/blog"
+
+# Friendlier UI text
+site_url: https://valoanstar.com
+display_url: https://valoanstar.com
+logo_url: /assets/img/logo.svg
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    files:
+      - name: "posts"
+        label: "Blog Posts"
+        file: "blog/posts.json"
+        description: "Add, edit, or remove blog articles. The newest date shows first on the site."
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            label_singular: "Post"
+            summary: "{{fields.title}}  ·  {{fields.date}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Category", name: "category", widget: "select", options: ["VA Loans", "Buying a Home", "Refinance", "Credit", "Loan Options"], default: "VA Loans" }
+              - { label: "Cover photo", name: "image", widget: "image", required: false, hint: "Optional — leave blank to use the star graphic." }
+              - { label: "Short summary", name: "excerpt", widget: "text", required: false, hint: "1–2 sentences shown on the blog card." }
+              - { label: "Article", name: "body", widget: "markdown" }
+              - { label: "URL name (advanced)", name: "slug", widget: "string", required: false, hint: "Leave blank on new posts — it fills in automatically." }

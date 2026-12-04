@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>VA Loan Star — Content Manager</title>
+</head>
+<body>
+  <!-- Sveltia CMS — a Decap-compatible editor with an easier GitHub login for GitHub Pages.
+       It reads the same admin/config.yml. Posts + photos are saved to your GitHub repo. -->
+  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+
+  <!-- To switch back to Decap CMS, comment out the line above and use this instead:
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  -->
+
+  <!-- Make the editor's preview pane use the real site article styling. Works with
+       both Sveltia and Decap; harmless if the API isn't available. -->
+  <script>
+    (function () {
+      var tries = 0;
+      function register() {
+        if (window.CMS && typeof window.CMS.registerPreviewStyle === "function") {
+          window.CMS.registerPreviewStyle("/assets/css/cms-preview.css");
+        } else if (tries++ < 40) {
+          setTimeout(register, 300);
+        }
+      }
+      register();
+    })();
+  </script>
+</body>
+</html>
