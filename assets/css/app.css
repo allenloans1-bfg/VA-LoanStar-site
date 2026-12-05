@@ -4956,6 +4956,20 @@ header .navbar-brand img {
   }
 }
 
+/* Phones: let the logo shrink to the space left beside the 3 mobile buttons so they stay on one row */
+@media (max-width:575.98px) {
+  header .navbar-brand {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-right: .5rem
+  }
+  header .navbar-brand img {
+    max-height: 4.5rem;
+    max-width: 100%;
+    min-width: 0
+  }
+}
+
 .socials-compact a {
   font-size: 1.75rem
 }
