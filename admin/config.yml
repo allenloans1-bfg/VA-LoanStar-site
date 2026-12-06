@@ -41,3 +41,25 @@ collections:
               - { label: "Short summary", name: "excerpt", widget: "text", required: false, hint: "1–2 sentences shown on the blog card." }
               - { label: "Article", name: "body", widget: "markdown" }
               - { label: "URL name (advanced)", name: "slug", widget: "string", required: false, hint: "Leave blank on new posts — it fills in automatically." }
+
+  - name: "testimonials"
+    label: "Testimonials"
+    files:
+      - name: "reviews"
+        label: "Client Reviews"
+        file: "data/testimonials.json"
+        description: "Reviews shown on the Testimonials page. Reviews sent through the website's review form are NOT added automatically: copy in the ones you approve from the review email or the Reviews tab of the leads sheet. The newest date shows first."
+        fields:
+          - label: "Reviews"
+            name: "testimonials"
+            widget: "list"
+            label_singular: "Review"
+            summary: "{{fields.name}}  ·  {{fields.date}}"
+            fields:
+              - { label: "Name (as shown)", name: "name", widget: "string", hint: "How the name appears on the site, e.g. Mike R." }
+              - { label: "City / State", name: "location", widget: "string", required: false, hint: "Optional, e.g. San Diego, CA" }
+              - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Stars", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, default: 5, hint: "1 to 5, as the reviewer rated it." }
+              - { label: "Review", name: "review", widget: "text" }
+              - { label: "Photo", name: "photo", widget: "image", required: false, media_folder: "/assets/img/testimonials", public_folder: "/assets/img/testimonials", hint: "Optional. Save the photo from the review email (or the Review Photos folder in Google Drive), then upload it here." }
+              - { label: "Show on website", name: "show", widget: "boolean", default: true, hint: "Turn off to hide a review without deleting it." }

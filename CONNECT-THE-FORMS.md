@@ -102,7 +102,8 @@ photos, share the **"VA Loan Star - Review Photos"** Drive folder too.
   questions aren't sent with a purchase, for example, so John never sees slider default
   values the visitor never touched.
 - **Reviews go to their own tab** and are **not** posted on the website automatically. John
-  decides what to publish. Photos are resized in the visitor's browser (to about 1600 px)
+  decides what to publish, through the dashboard at `/admin/` → **Testimonials** (steps in
+  `ADD-A-BLOG-POST.md`). Photos are resized in the visitor's browser (to about 1600 px)
   and saved to the Drive folder.
 - **Visitors only see "Thank you" when the sheet actually saved their submission.** If
   something fails (the script is down, the wrong access setting, no internet), they see an

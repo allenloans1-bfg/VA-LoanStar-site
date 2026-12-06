@@ -36,4 +36,25 @@ then Publish.
 > **Newest posts show first** on the blog (based on the Date). The dashboard saves
 > everything into your website automatically — you never touch a file.
 
+## To put a client review on the Testimonials page
+
+Reviews people send through the website's **Leave a Review** form come to you by email (and
+the **Reviews** tab of your leads sheet). They are **not** posted on the site until you add
+them here, so you choose which ones go public.
+
+1. If the review has a photo you want to show, save it to your computer or phone first
+   (it's attached to the review email).
+2. Open **/admin/ → Testimonials → Client Reviews**, then click **Add review**.
+3. Fill it in:
+   - **Name (as shown)**: how the name should appear, e.g. *Mike R.*
+   - **City / State**: optional
+   - **Date**: the date of the review
+   - **Stars**: 1 to 5, as the reviewer rated it
+   - **Review**: paste the text
+   - **Photo**: optional, upload the photo you saved
+   - **Show on website**: leave on (turn it off later to hide a review without deleting it)
+4. Click **Publish** → **Publish now**. It appears on the Testimonials page in a minute or two.
+
+> **Newest reviews show first.** Only publish reviews the reviewer is happy to have public.
+
 *(One-time setup instructions for your web person are in **SETUP-BLOG-CMS.md**.)*

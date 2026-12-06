@@ -5033,3 +5033,57 @@ header .topbar .topbar-powered {
 }
 
 /* END quote-form-theme */
+
+/* Testimonials page: cards rendered from data/testimonials.json by assets/js/testimonials.js */
+.vls-testimonials {
+  align-items: start;
+  display: grid;
+  gap: 0 1.5rem;
+  grid-template-columns: 1fr
+}
+
+@media (min-width:768px) {
+  .vls-testimonials {
+    grid-template-columns: 1fr 1fr
+  }
+}
+
+.testimonials .vls-testimonial {
+  overflow: hidden;
+  width: 100%
+}
+
+.vls-testimonial-photo {
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+  width: 100%
+}
+
+.testimonial-stars {
+  color: #d9dde5;
+  font-size: 1.1rem;
+  margin-bottom: .75rem
+}
+
+.testimonial-stars .is-on {
+  color: #f6b421
+}
+
+.vls-testimonial-text p {
+  color: var(--text-primary,#3a455f);
+  font-size: 1.05rem;
+  line-height: 1.6
+}
+
+.vls-testimonial-by {
+  border-top: 1px solid #eef0f4;
+  display: flex;
+  flex-direction: column;
+  padding-top: .75rem
+}
+
+.vls-testimonial-by span {
+  color: #6b7487;
+  font-size: .9rem
+}

@@ -114,13 +114,14 @@ va-loan-star/
 ├── blog/
 │   ├── post.html                 single-article template (renders markdown)
 │   └── posts.json                all blog posts (the dashboard edits this)
+├── data/testimonials.json        reviews on testimonials.html (dashboard → Testimonials)
 ├── loan-programs/*.html          VA, FHA, USDA, Jumbo, Conventional, etc.
 ├── mortgage-basics/*.html        educational pages
 ├── mortgage-calculators/*.html   self-contained calculators (payment, affordability, refinance, extra-payment)
 ├── dl/*.pdf                      URLA loan-application PDFs
 ├── assets/
 │   ├── css/app.css, blog.css, calculators.css
-│   ├── js/app.js, blog.js, calculators.js, forms.js, masonry.js
+│   ├── js/app.js, blog.js, calculators.js, forms.js, masonry.js, testimonials.js
 │   ├── docs/google-apps-script.gs   form backend (CONNECT-THE-FORMS.md)
 │   ├── fonts/                    self-hosted Font Awesome
 │   └── img/
@@ -128,7 +129,7 @@ va-loan-star/
 │       ├── john-allen-headshot.png
 │       ├── barrett-financial-group.png, equal-housing.png
 │       └── cdn/                  page/banner images (localized, no external CDN)
-├── ADD-A-BLOG-POST.md            no-code guide for John to publish articles
+├── ADD-A-BLOG-POST.md            no-code guide for John to publish articles and reviews
 └── README.md                     this file
 ```
 
