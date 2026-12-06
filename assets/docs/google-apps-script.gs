@@ -25,6 +25,7 @@ var REVIEWS_SHEET = "Reviews";                       // tab for reviews
 var PHOTO_FOLDER = "VA Loan Star - Review Photos";   // Google Drive folder for reviewers' photos
 // This script's Web app URL (Deploy ▸ Manage deployments). Same URL as in assets/js/forms.js.
 var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz5JuW6linqV74KD2n9kS5Mv_9MJerKwBHtQ5NglxrkrNuAXmiPSpE_yiYQ8b5fH7Xq/exec";
+var SITE_URL = "https://valoanstar.com";             // the website (its /admin/reviews.html shows the Manage page)
 // ---------------------------------------------------------------------------
 
 // Column order and friendly names. [field the website sends, column header]
@@ -202,6 +203,7 @@ function testSetup() {
   });
   Logger.log("Done. Test email sent to " + NOTIFY + ". Emails left today: " + MailApp.getRemainingDailyQuota());
   Logger.log("Manage reviews page: " + manageLink_());
+  Logger.log("(Same page without the dashboard: " + manageDirectLink_() + ")");
 }
 
 /**
@@ -397,7 +399,14 @@ function reviewLink_(id) {
   return WEB_APP_URL + "?action=review&id=" + encodeURIComponent(id) + "&t=" + sign_("review:" + id);
 }
 
+// Opens the dashboard's "Website reviews" page, which remembers the key on that device.
+// (The key is after the #, so it never reaches the web host's logs.)
 function manageLink_() {
+  return SITE_URL + "/admin/reviews.html#k=" + sign_("manage");
+}
+
+// The Manage page itself, served by this script (what the dashboard page shows inside it).
+function manageDirectLink_() {
   return WEB_APP_URL + "?action=manage&k=" + sign_("manage");
 }
 
@@ -572,7 +581,10 @@ function page_(title, body) {
     ".setReviewStatus(id,t,status)}" +
     "</script></body></html>";
   return HtmlService.createHtmlOutput(html).setTitle(title)
-    .addMetaTag("viewport", "width=device-width, initial-scale=1");
+    .addMetaTag("viewport", "width=device-width, initial-scale=1")
+    // Lets the website's dashboard (/admin/reviews.html) show this page inside it.
+    // Safe: every page and button still needs the secret key or a signed link.
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 

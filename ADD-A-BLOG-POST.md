@@ -44,8 +44,10 @@ say so:
 - Click **Publish on website** in the email, then the confirm button on the page that opens.
   It shows on your Testimonials page right away.
 - Click **Don't publish** to keep it off the site.
-- **Manage all reviews** (link at the bottom of every review email, worth bookmarking) lists
-  every review, so you can publish one later or take one down.
+- **All your reviews** are one click away in the dashboard: open **/admin/** and click
+  **★ Website reviews** (bottom-left). You can publish one later or take one down there.
+  The first time on each computer or phone, click **Manage all reviews** at the bottom of any
+  review email; that connects the device, and after that the dashboard button just works.
 
 The site shows the reviewer's first name and last initial (e.g. *Mike R.*). To change that, or
 fix a typo, edit the **Name on Website** or **Review** cell in the **Reviews** tab of your leads

@@ -105,8 +105,10 @@ photos, share the **"VA Loan Star - Review Photos"** Drive folder too.
   values the visitor never touched.
 - **Reviews go to their own tab** and are **not** posted on the website until John publishes
   them. Each review email has **Publish on website** / **Don't publish** buttons, and a
-  **Manage all reviews** link (worth bookmarking) that lists every review with the same
-  buttons. The Testimonials page shows the published ones. John can also change the
+  **Manage all reviews** link that opens the dashboard's **Website reviews** page
+  (`/admin/reviews.html`, also a **★ Website reviews** button in `/admin/`) listing every
+  review with the same buttons. That page's key is kept only in the browser that opened the
+  email link, never in the site's (public) files. The Testimonials page shows the published ones. John can also change the
   **Status** cell (Pending / Published / Not published), or fix the **Name on Website** or
   **Review** text, right in the sheet; the site picks that up within 5 minutes.
 - **Review photos** are resized in the visitor's browser (to about 1600 px) and saved to the

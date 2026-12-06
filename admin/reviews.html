@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Website reviews — VA Loan Star</title>
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f3f5f9; color: #1d2a3b; }
+    header { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between;
+             padding: 12px 16px; background: #162f4e; color: #fff; }
+    header strong { font-size: 17px; }
+    header nav a { color: #fff; margin-left: 14px; font-size: 14px; }
+    header nav a:first-child { margin-left: 0; }
+    iframe { display: block; width: 100%; height: calc(100vh - 50px); border: 0; }
+    .setup { max-width: 560px; margin: 40px auto; background: #fff; border-radius: 14px; padding: 24px;
+             box-shadow: 0 2px 18px rgba(0,0,0,.07); }
+    .setup h1 { font-size: 21px; color: #162f4e; margin: 0 0 10px; }
+    .setup input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 15px; border: 1px solid #c7cdd8; border-radius: 8px; }
+    .setup button { margin-top: 10px; font-size: 16px; font-weight: bold; border: 0; border-radius: 99px; padding: 11px 20px;
+                    background: #367aca; color: #fff; cursor: pointer; }
+    .err { color: #b3261e; min-height: 1em; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Website reviews</strong>
+    <nav>
+      <a href="/admin/">Back to dashboard</a>
+      <a href="/testimonials.html" target="_blank" rel="noopener">View Testimonials page</a>
+      <a href="#" id="forget" hidden>Disconnect this device</a>
+    </nav>
+  </header>
+
+  <div class="setup" id="setup" hidden>
+    <h1>Connect this device</h1>
+    <p>Open any review email and click <b>Manage all reviews</b> at the bottom. This device
+       remembers it after that, so you can come straight here from the dashboard.</p>
+    <p>Or copy that link and paste it here:</p>
+    <input id="link" type="text" placeholder="Paste the Manage all reviews link" autocomplete="off" />
+    <button type="button" id="save">Connect</button>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+
+  <iframe id="frame" title="Website reviews" hidden></iframe>
+
+  <!-- Supplies FORM_ENDPOINT (the forms' Google Apps Script URL). -->
+  <script src="/assets/js/forms.js"></script>
+  <script>
+    /* The key that unlocks the Manage page comes from John's review emails and is kept only
+       in this browser (localStorage) — never in the website's files, which are public. */
+    (function () {
+      "use strict";
+      var STORE = "vls-reviews-key";
+      var $ = function (id) { return document.getElementById(id); };
+      function findKey(s) { var m = String(s || "").match(/[#?&]k=([\w-]{20,64})/); return m ? m[1] : ""; }
+      function getKey() { try { return localStorage.getItem(STORE) || ""; } catch (e) { return ""; } }
+      function setKey(k) { try { if (k) localStorage.setItem(STORE, k); else localStorage.removeItem(STORE); } catch (e) {} }
+
+      function show(k) {
+        if (k && window.FORM_ENDPOINT) {
+          $("frame").src = FORM_ENDPOINT + "?action=manage&k=" + encodeURIComponent(k);
+          $("frame").hidden = false; $("setup").hidden = true; $("forget").hidden = false;
+        } else {
+          $("frame").hidden = true; $("frame").removeAttribute("src"); $("setup").hidden = false; $("forget").hidden = true;
+        }
+      }
+
+      // Arrived from the email link (#k=...): remember the key, then tidy the address bar.
+      var fromLink = findKey(location.hash);
+      if (fromLink) { setKey(fromLink); history.replaceState(null, "", location.pathname); }
+      show(fromLink || getKey());
+
+      $("save").addEventListener("click", function () {
+        var k = findKey($("link").value);
+        if (!k) { $("err").textContent = "That doesn't look like the Manage all reviews link. Copy it from a review email and try again."; return; }
+        $("err").textContent = ""; setKey(k); show(k);
+      });
+      $("forget").addEventListener("click", function (e) {
+        e.preventDefault(); setKey(""); show("");
+      });
+    })();
+  </script>
+</body>
+</html>

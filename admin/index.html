@@ -15,6 +15,15 @@
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   -->
 
+  <!-- "Website reviews" button: opens /admin/reviews.html, where John publishes or hides
+       reviews left through the website's review form. -->
+  <a href="/admin/reviews.html" id="vls-reviews-btn"
+     style="position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;
+            background:#162f4e;color:#fff;font:bold 14px/1 Arial,Helvetica,sans-serif;text-decoration:none;
+            padding:11px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25)">
+    <span style="color:#f6b421;font-size:16px">&#9733;</span> Website reviews
+  </a>
+
   <!-- Make the editor's preview pane use the real site article styling. Works with
        both Sveltia and Decap; harmless if the API isn't available. -->
   <script>
