@@ -84,7 +84,9 @@ with John afterwards (Step 7).
 2. **Home Purchase page:** click through the questionnaire and submit. The row should
    include the answers (military service, purchase price, etc.).
 3. **Review Us page:** submit a review with a photo. You should get a row on the **Reviews**
-   tab with a link to the photo, and an email with the photo attached.
+   tab (Status: *Pending*) with a link to the photo, and an email with the photo attached
+   and **Publish on website** / **Don't publish** buttons. Click **Publish on website**, then
+   the confirm button: the review appears on the Testimonials page.
 4. Delete the test rows afterwards.
 
 ## Step 7: Share with John
@@ -101,10 +103,17 @@ photos, share the **"VA Loan Star - Review Photos"** Drive folder too.
 - **Questionnaires only send the steps the visitor actually answered.** Refinance
   questions aren't sent with a purchase, for example, so John never sees slider default
   values the visitor never touched.
-- **Reviews go to their own tab** and are **not** posted on the website automatically. John
-  decides what to publish, through the dashboard at `/admin/` → **Testimonials** (steps in
-  `ADD-A-BLOG-POST.md`). Photos are resized in the visitor's browser (to about 1600 px)
-  and saved to the Drive folder.
+- **Reviews go to their own tab** and are **not** posted on the website until John publishes
+  them. Each review email has **Publish on website** / **Don't publish** buttons, and a
+  **Manage all reviews** link (worth bookmarking) that lists every review with the same
+  buttons. The Testimonials page shows the published ones. John can also change the
+  **Status** cell (Pending / Published / Not published), or fix the **Name on Website** or
+  **Review** text, right in the sheet; the site picks that up within 5 minutes.
+- **Review photos** are resized in the visitor's browser (to about 1600 px) and saved to the
+  Drive folder, private. Publishing a review makes its photo viewable by link so the website
+  can show it; un-publishing makes it private again.
+- **Reviews from elsewhere** (Google, Zillow, a text message) can be added by hand in the
+  dashboard at `/admin/` → **Testimonials** (steps in `ADD-A-BLOG-POST.md`).
 - **Visitors only see "Thank you" when the sheet actually saved their submission.** If
   something fails (the script is down, the wrong access setting, no internet), they see an
   error with John's phone number and email instead. What they typed stays in the form so
@@ -113,7 +122,8 @@ photos, share the **"VA Loan Star - Review Photos"** Drive folder too.
   still saved and the visitor still sees "Thank you." Check the sheet if you suspect a
   missed email. Failures show under **Executions** in the Apps Script editor.
 - **The reply-to address is the visitor's own**, so John can just hit Reply.
-- **If you ever change the script**, click **Deploy → Manage deployments → ✏️ Edit →
-  Version: New version → Deploy** so the changes go live. The URL stays the same.
+- **If you ever change the script**, paste in the new code, **Save**, run **`testSetup`** once
+  (approve any new permission it asks for), then click **Deploy → Manage deployments → ✏️
+  Edit → Version: New version → Deploy** so the changes go live. The URL stays the same.
 - **Keep these forms to lead info only.** Anything sensitive (SSN, full financials) should
   go through the secure application link, not these forms.

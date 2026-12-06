@@ -36,14 +36,26 @@ then Publish.
 > **Newest posts show first** on the blog (based on the Date). The dashboard saves
 > everything into your website automatically — you never touch a file.
 
-## To put a client review on the Testimonials page
+## Reviews from your website
 
-Reviews people send through the website's **Leave a Review** form come to you by email (and
-the **Reviews** tab of your leads sheet). They are **not** posted on the site until you add
-them here, so you choose which ones go public.
+When someone leaves a review on your website, you get an email. Nothing is posted until you
+say so:
 
-1. If the review has a photo you want to show, save it to your computer or phone first
-   (it's attached to the review email).
+- Click **Publish on website** in the email, then the confirm button on the page that opens.
+  It shows on your Testimonials page right away.
+- Click **Don't publish** to keep it off the site.
+- **Manage all reviews** (link at the bottom of every review email, worth bookmarking) lists
+  every review, so you can publish one later or take one down.
+
+The site shows the reviewer's first name and last initial (e.g. *Mike R.*). To change that, or
+fix a typo, edit the **Name on Website** or **Review** cell in the **Reviews** tab of your leads
+sheet.
+
+## To add a review you got somewhere else
+
+For a review from Google, Zillow, a text message, etc.:
+
+1. If you have a photo to show with it, save it to your computer or phone first.
 2. Open **/admin/ → Testimonials → Client Reviews**, then click **Add review**.
 3. Fill it in:
    - **Name (as shown)**: how the name should appear, e.g. *Mike R.*

@@ -48,7 +48,7 @@ collections:
       - name: "reviews"
         label: "Client Reviews"
         file: "data/testimonials.json"
-        description: "Reviews shown on the Testimonials page. Reviews sent through the website's review form are NOT added automatically: copy in the ones you approve from the review email or the Reviews tab of the leads sheet. The newest date shows first."
+        description: "For reviews you got somewhere else (Google, Zillow, a text message). Reviews left on your website don't go here: publish those with the button in the review email. Both kinds show together on the Testimonials page, newest first."
         fields:
           - label: "Reviews"
             name: "testimonials"
