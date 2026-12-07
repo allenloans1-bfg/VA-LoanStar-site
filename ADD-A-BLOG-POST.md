@@ -23,7 +23,7 @@ your site.
      (optional — leave blank to use the star graphic)
    - **Article** — write here. Use the toolbar for **bold**, headings, bullet lists,
      links, and even to drop photos *inside* the article. The panel on the right shows a
-     **live preview**.
+     **live preview** of the post you're working on (click into any post to switch to it).
 4. Click **Publish** (top of the page) → **Publish now**. That's it — your post is live on
    the blog in a minute or two.
 

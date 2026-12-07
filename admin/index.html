@@ -24,14 +24,138 @@
     <span style="color:#f6b421;font-size:16px">&#9733;</span> Website reviews
   </a>
 
-  <!-- Make the editor's preview pane use the real site article styling. Works with
-       both Sveltia and Decap; harmless if the API isn't available. -->
+  <!-- Preview pane: use the real site article styling, and for Blog Posts show ONLY the
+       post being edited (all posts live in one file, so the default preview stacks all of
+       them). The post shown is the one whose fields John last clicked or typed in.
+       Also turns off "Sync scrolling", so each pane scrolls on its own.
+       Harmless if the CMS API isn't available. -->
   <script>
     (function () {
+      // ---- sync scrolling off ------------------------------------------------------
+      // Sveltia keeps editor settings per browser in IndexedDB: database
+      // "<backend>:<repo>" (from config.yml), store "ui-settings", key "entry-view".
+      // Write syncScrolling:false before the CMS reads it. Runs on every load, so the
+      // menu's "Sync scrolling" switch only lasts until the page is reloaded.
+      var SETTINGS_DB = "github:allenloans1-bfg/VA-LoanStar-site", STORE = "ui-settings";
+      function turnOffSyncScrolling(db) {
+        db.onversionchange = function () { db.close(); };   // let the CMS upgrade the DB
+        try {
+          var tx = db.transaction(STORE, "readwrite"), store = tx.objectStore(STORE);
+          var req = store.get("entry-view");
+          req.onsuccess = function () {
+            var cur = req.result && typeof req.result === "object" ? req.result : {};
+            if (cur.syncScrolling !== false) { cur.syncScrolling = false; store.put(cur, "entry-view"); }
+          };
+          tx.oncomplete = tx.onerror = tx.onabort = function () { db.close(); };
+        } catch (e) { db.close(); }
+      }
+      function openSettings(version) {
+        var req;
+        try { req = version ? indexedDB.open(SETTINGS_DB, version) : indexedDB.open(SETTINGS_DB); }
+        catch (e) { return; }
+        req.onupgradeneeded = function () {
+          if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE);
+        };
+        req.onsuccess = function () {
+          var db = req.result;
+          if (db.objectStoreNames.contains(STORE)) return turnOffSyncScrolling(db);
+          var v = db.version; db.close(); openSettings(v + 1);  // add the store, then write
+        };
+      }
+      if (window.indexedDB) openSettings();
+
+      // ---- which post is selected (index into posts[]) -----------------------------
+      var selected = null, listeners = [];
+      function setSelected(i) {
+        if (i === selected) return;
+        selected = i;
+        listeners.forEach(function (fn) { fn(); });
+      }
+      function postIndexOf(keyPath) {
+        var m = /^posts\.(\d+)(\.|$)/.exec(keyPath || "");
+        return m ? +m[1] : null;
+      }
+      // The editor marks every field with data-key-path, e.g. "posts.3.title".
+      function indexFromTarget(el) {
+        if (!el || !el.closest) return null;
+        var field = el.closest("[data-key-path]");
+        if (!field) return null;
+        var path = field.getAttribute("data-key-path");
+        if (path !== "posts") return postIndexOf(path);
+        // A post's header row (number, expand/collapse, move buttons) has no key path of
+        // its own, but its expand button controls "…-item-<index>-body".
+        var item = el.closest('.item[role="group"]');
+        var ctl = item && field.contains(item) && item.querySelector('[aria-controls*="-item-"]');
+        var m = ctl && /-item-(\d+)-body$/.exec(ctl.getAttribute("aria-controls"));
+        return m ? +m[1] : null;
+      }
+      function onEditorEvent(e) {
+        var i = indexFromTarget(e.target);
+        if (i !== null) setSelected(i);
+      }
+      document.addEventListener("focusin", onEditorEvent, true);
+      document.addEventListener("pointerdown", onEditorEvent, true);
+
+      // ---- the preview template --------------------------------------------------------
+      function fmtDate(iso) {
+        var d = new Date(String(iso || "").slice(0, 10) + "T00:00:00");
+        return isNaN(d) ? (iso || "") : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      }
+      function postCount(entry) {
+        var posts = entry && entry.getIn(["data", "posts"]);
+        return posts ? posts.size : 0;
+      }
+
+      function makePostPreview() {
+        var h = window.h;
+        return window.createClass({
+          getInitialState: function () { return { sel: selected }; },
+          componentDidMount: function () {
+            var self = this;
+            this.onSelect = function () { self.setState({ sel: selected }); };
+            listeners.push(this.onSelect);
+          },
+          componentWillUnmount: function () {
+            var fn = this.onSelect;
+            listeners = listeners.filter(function (x) { return x !== fn; });
+          },
+          componentDidUpdate: function (prevProps) {
+            var before = postCount(prevProps.entry), now = postCount(this.props.entry);
+            if (now === before + 1) setSelected(now - 1);   // "Add post" appends at the bottom
+            else if (now < before) setSelected(null);       // a post was removed: indexes shifted
+          },
+          render: function () {
+            var posts = this.props.entry.getIn(["data", "posts"]);
+            var i = this.state.sel;
+            if (!posts || i === null || i >= posts.size) {
+              return h("div", { className: "vls-preview-hint" },
+                h("p", { className: "vls-preview-hint-title" }, "Post preview"),
+                h("p", null, "Click a post on the left (or into any of its fields) to preview it here."));
+            }
+            var p = posts.get(i), base = "posts." + i;
+            var list = this.props.widgetsFor("posts");
+            var item = list && (list.get ? list.get(i) : list[i]);
+            var widget = function (name) { return item ? item.getIn(["widgets", name]) : null; };
+            return h("article", { className: "vls-post" },
+              h("div", { className: "blog-meta" },
+                h("span", { className: "blog-cat", "data-key-path": base + ".category" }, p.get("category") || "Article"),
+                h("span", { className: "blog-date", "data-key-path": base + ".date" }, fmtDate(p.get("date")))),
+              h("h1", { "data-key-path": base + ".title" }, p.get("title") || "Untitled post"),
+              h("p", { className: "blog-byline" }, "By John Allen"),
+              p.get("image") ? h("div", { className: "blog-cover", "data-key-path": base + ".image" }, widget("image")) : null,
+              h("div", { className: "blog-body", "data-key-path": base + ".body" }, widget("body")));
+          }
+        });
+      }
+
       var tries = 0;
       function register() {
-        if (window.CMS && typeof window.CMS.registerPreviewStyle === "function") {
-          window.CMS.registerPreviewStyle("/assets/css/cms-preview.css");
+        var CMS = window.CMS;
+        if (CMS && typeof CMS.registerPreviewStyle === "function") {
+          CMS.registerPreviewStyle("/assets/css/cms-preview.css");
+          if (typeof CMS.registerPreviewTemplate === "function" && window.createClass && window.h) {
+            CMS.registerPreviewTemplate("posts", makePostPreview());
+          }
         } else if (tries++ < 40) {
           setTimeout(register, 300);
         }

@@ -21,3 +21,14 @@ a { color: #2c6f9b; text-decoration: underline; }
 img { max-width: 100%; height: auto; border-radius: 8px; margin: .6rem 0; }
 code { background: #eef2f6; padding: .1rem .35rem; border-radius: 5px; font-size: .92em; }
 hr { border: 0; border-top: 1px solid #e6e9ee; margin: 1.6rem 0; }
+
+/* Blog Posts preview (one post at a time; see admin/index.html) — mirrors blog.css */
+.blog-meta { font-size: .8rem; color: #7a869a; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
+.blog-cat {
+  background: #eaf3f9; color: #163f5c; font-weight: 700; padding: .12rem .55rem;
+  border-radius: 999px; font-size: .72rem; letter-spacing: .3px; text-transform: uppercase;
+}
+.blog-byline { color: #7a869a; margin-bottom: 1.5rem; }
+.blog-cover img { width: 100%; margin: 0 0 1.5rem; }
+.vls-preview-hint { color: #7a869a; text-align: center; padding: 3rem 1rem; }
+.vls-preview-hint-title { color: #163f5c; font-weight: 800; font-size: 1.2rem; margin-bottom: .4rem; }
